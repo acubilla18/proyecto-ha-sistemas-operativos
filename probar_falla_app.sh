@@ -8,7 +8,7 @@ for c in app1 app2 lb; do
   [ "$label" = proyecto-ha ] && [ "$state" = true ] || { echo "ERROR: $c no está activo o no pertenece al proyecto." >&2; exit 1; }
 done
 log="$RES/sondeo_app_$(ts).log"
-bash ./sondeo.sh http://127.0.0.1:8080/item/1 0.05 > "$log" 2>&1 &
+bash ./sondeo.sh http://127.0.0.1:8080/health 0.05 > "$log" 2>&1 &
 probe=$!
 cleanup() { kill -TERM "$probe" 2>/dev/null || true; wait "$probe" 2>/dev/null || true; }
 trap cleanup EXIT

@@ -18,7 +18,7 @@ echo $! > "$RUN/dbwatch.pid"
 sleep 1
 kill -0 "$(cat "$RUN/dbwatch.pid")" 2>/dev/null || { echo 'El vigilante corregido no arrancó.' >&2; exit 1; }
 log="$RES/sondeo_db_$(ts).log"
-bash ./sondeo.sh http://127.0.0.1:8080/item/1 0.05 > "$log" 2>&1 &
+bash ./sondeo.sh http://127.0.0.1:8080/dbitem/1 0.05 > "$log" 2>&1 &
 probe=$!
 cleanup() { kill -TERM "$probe" 2>/dev/null || true; wait "$probe" 2>/dev/null || true; }
 trap cleanup EXIT

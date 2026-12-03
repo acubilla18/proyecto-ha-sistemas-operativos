@@ -33,7 +33,7 @@ if (cluster.isPrimary) {
     user: process.env.DB_USER || 'app', password: process.env.DB_PASS || 'apppw',
     database: process.env.DB_NAME || 'appdb',
     connectionLimit: parseInt(process.env.DB_POOL || '10', 10),
-    connectTimeout: 2000, enableKeepAlive: true,
+    connectTimeout: 2000, enableKeepAlive: true, allowPublicKeyRetrieval: true,
   });
 
   const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -80,6 +80,10 @@ if (cluster.isPrimary) {
         if (!rows.length) return json(res, 404, { error: 'not found' });
         redis.set(key, JSON.stringify(rows[0]), 'EX', 60).catch(() => {});
         return json(res, 200, { src: 'db', ...rows[0] });
+      }
+      if (parts[0] === 'dbitem' && parts[1] && req.method === 'GET') {  // lectura directa a MySQL (sin cache), para sondeos de failover de BD
+        const [rows] = await q('SELECT id, payload FROM items WHERE id = ?', [parseInt(parts[1], 10)]);
+        return rows.length ? json(res, 200, { src: 'db', ...rows[0] }) : json(res, 404, { error: 'not found' });
       }
       if (parts[0] === 'item' && parts[1] && req.method === 'PUT') {   // escritura idempotente
         const id = parseInt(parts[1], 10);
