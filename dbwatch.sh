@@ -9,7 +9,7 @@ while true; do
   else
     fails=$((fails+1))
   fi
-  if [ "$fails" -ge 3 ]; then
+  if [ "$fails" -ge 2 ]; then
     # Nunca promover solo por una consulta fallida: comprobar que Docker ve el primario parado.
     estado=$(docker inspect -f '{{.State.Running}}' mysql-primary 2>/dev/null || true)
     if [ "$estado" != false ]; then
@@ -38,5 +38,5 @@ while true; do
     echo "$(now) PROXY reapuntado a $IP_MR"
     exit 0
   fi
-  sleep 0.5
+  sleep 0.25
 done
