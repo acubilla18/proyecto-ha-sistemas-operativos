@@ -26,9 +26,9 @@ for rep in 1 2 3; do
   docker exec "$c" redis-benchmark -t set -n 30000 -d 1024 -r 100000000 -q >/dev/null 2>&1
   echo "memory.current tras llenado: $(cat "$cg/memory.current")" | tee -a "$out/resumen.txt"
   bench "rep${rep}_antes"
-  lim=$(cat "$cg/memory.current")
+  lim=$(( $(cat "$cg/memory.current") - 8*1024*1024 ))
   echo "$lim" | sudo -n tee "$cg/memory.high" >/dev/null
-  echo "memory.high fijado en el uso actual: $lim" | tee -a "$out/resumen.txt"
+  echo "memory.high fijado 8 MiB por debajo del uso: $lim" | tee -a "$out/resumen.txt"
   bench "rep${rep}_durante"
   { echo "memory.current=$(cat "$cg/memory.current")"; tr '\n' ' ' < "$cg/memory.events"; echo; cat "$cg/memory.pressure"; } | tee -a "$out/resumen.txt"
   docker rm -f "$c" >/dev/null; c=''
