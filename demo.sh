@@ -122,8 +122,9 @@ paso_5() {
     kill -0 "$bp" 2>/dev/null || break
     sleep 2
   done
-  wait "$bp" 2>/dev/null
-  o1=$(docker exec "$c" redis-cli INFO stats | awk -F: '/^total_commands_processed/{print $2+0}'); t1=$(now)
+  sudo pkill -f 'redis-benchmark -t set -n 3000' 2>/dev/null; wait "$bp" 2>/dev/null; t1=$(now)
+  echo max | sudo tee "$cg/memory.high" >/dev/null
+  o1=$(docker exec "$c" redis-cli INFO stats | awk -F: '/^total_commands_processed/{print $2+0}')
   awk -v a="$t0" -v b="$t1" -v x="$o0" -v y="$o1" 'BEGIN{printf "\n  Rendimiento con memory.high: %.1f ops/s (en %.1f s)\n", (y-x)/(b-a), b-a}'
   run "docker inspect -f 'Redis vivo={{.State.Running}} OOMKilled={{.State.OOMKilled}}' $c"
 }

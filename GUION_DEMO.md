@@ -1,4 +1,4 @@
-# Guion de la demostración en vivo — Proyecto HA (Sistemas Operativos 0689, 1SF134)
+# Guion de la demostración en vivo — Proyecto HA (Sistemas Operativos 0689, 1IL143)
 
 Kenneth maneja el teclado durante toda la demo. Cada integrante habla en su bloque mientras Kenneth ejecuta.
 Los nombres van como Integrante A–E; reemplácenlos.
